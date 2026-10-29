@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Francisco Ochoa — Senior iOS Developer & Entrepreneur</title>
+    <meta name="description" content="Senior iOS Developer with 10+ years of experience in fintech and banking. Founder of Motivame, SquatBreak, and Munin.">
+    <meta property="og:title" content="Francisco Ochoa — Senior iOS Developer">
+    <meta property="og:description" content="10+ years building iOS apps for Santander, MercadoPago, and my own products.">
+    <style>
+        :root {
+            --bg: #0d1117;
+            --surface: #161b22;
+            --surface-2: #1c2128;
+            --border: #30363d;
+            --text: #e6edf3;
+            --text-muted: #8b949e;
+            --accent: #58a6ff;
+            --accent-green: #3fb950;
+            --accent-orange: #f78166;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(13, 17, 23, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.9rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--accent);
+            letter-spacing: 0.05em;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--text); }
+
+        .lang-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.3rem 0.85rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            transition: all 0.2s;
+        }
+
+        .lang-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* ── HERO ── */
+        .hero {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 5rem 2rem 4rem;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(63, 185, 80, 0.08);
+            border: 1px solid rgba(63, 185, 80, 0.3);
+            border-radius: 20px;
+            padding: 0.3rem 0.9rem;
+            font-size: 0.8rem;
+            color: var(--accent-green);
+            margin-bottom: 1.75rem;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 6vw, 3.8rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.9rem;
+            background: linear-gradient(135deg, #e6edf3 0%, #58a6ff 60%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+            color: var(--text-muted);
+            max-width: 660px;
+            line-height: 1.85;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .hero-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .cta-row {
+            display: flex;
+            gap: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-fill {
+            background: var(--accent);
+            color: #0d1117;
+            text-decoration: none;
+            padding: 0.65rem 1.4rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: opacity 0.2s;
+            display: inline-block;
+        }
+
+        .btn-fill:hover { opacity: 0.85; }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            text-decoration: none;
+            padding: 0.65rem 1.4rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* ── STATS ── */
+        .stats-bar {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stats-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .stat-lbl {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 0.4rem;
+        }
+
+        /* ── SECTIONS ── */
+        .section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-eyebrow {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            margin-bottom: 2rem;
+        }
+
+        hr.divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 0 2rem;
+        }
+
+        /* ── SKILLS ── */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .skill-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.4rem;
+            transition: border-color 0.2s;
+        }
+
+        .skill-card:hover { border-color: rgba(88, 166, 255, 0.5); }
+
+        .skill-card-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .tag {
+            background: rgba(88, 166, 255, 0.08);
+            border: 1px solid rgba(88, 166, 255, 0.2);
+            border-radius: 6px;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.8rem;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+
+        /* ── TIMELINE ── */
+        .timeline {
+            position: relative;
+            padding-left: 1.75rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            bottom: 0;
+            width: 1px;
+            background: var(--border);
+        }
+
+        .tl-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+
+        .tl-item:last-child { margin-bottom: 0; }
+
+        .tl-item::before {
+            content: '';
+            position: absolute;
+            left: -2.1rem;
+            top: 0.45rem;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 2px solid var(--bg);
+            box-shadow: 0 0 0 1px var(--accent);
+        }
+
+        .tl-date {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 0.2rem;
+            font-weight: 500;
+        }
+
+        .tl-company {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.1rem;
+        }
+
+        .tl-role {
+            font-size: 0.88rem;
+            color: var(--accent);
+            margin-bottom: 0.7rem;
+        }
+
+        .tl-list {
+            list-style: none;
+        }
+
+        .tl-list li {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            padding: 0.15rem 0 0.15rem 1.1rem;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .tl-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+            font-size: 0.75rem;
+            top: 0.22rem;
+        }
+
+        /* ── PROJECTS ── */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.75rem;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            border-color: rgba(88, 166, 255, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        .project-emoji {
+            font-size: 1.75rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .project-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .project-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+            flex: 1;
+            margin-bottom: 1.25rem;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .project-link {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-decoration: none;
+            border: 1px solid rgba(88, 166, 255, 0.3);
+            border-radius: 6px;
+            padding: 0.25rem 0.7rem;
+            transition: all 0.2s;
+        }
+
+        .project-link:hover {
+            background: rgba(88, 166, 255, 0.1);
+            border-color: var(--accent);
+        }
+
+        /* ── CONTACT ── */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 1rem;
+        }
+
+        .contact-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.4rem;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.2s;
+            display: block;
+        }
+
+        .contact-card:hover {
+            border-color: rgba(88, 166, 255, 0.5);
+        }
+
+        .contact-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+        .contact-type { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+        .contact-val { font-size: 0.88rem; color: var(--accent); margin-top: 0.3rem; word-break: break-all; }
+
+        /* ── FOOTER ── */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 640px) {
+            nav { padding: 0.9rem 1.25rem; }
+            .nav-links { display: none; }
+            .hero, .section { padding-left: 1.25rem; padding-right: 1.25rem; }
+            hr.divider { margin: 0 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <span class="nav-logo">FO</span>
+    <div class="nav-right">
+        <ul class="nav-links">
+            <li><a href="#skills"     data-en="Skills"      data-es="Habilidades">Skills</a></li>
+            <li><a href="#experience" data-en="Experience"  data-es="Experiencia">Experience</a></li>
+            <li><a href="#projects"   data-en="Projects"    data-es="Proyectos">Projects</a></li>
+            <li><a href="#contact"    data-en="Contact"     data-es="Contacto">Contact</a></li>
+        </ul>
+        <button class="lang-btn" onclick="toggleLang()" aria-label="Toggle language">ES</button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+    <div class="status-pill">
+        <span class="status-dot"></span>
+        <span data-en="Open to remote opportunities" data-es="Disponible para oportunidades remotas">Open to remote opportunities</span>
+    </div>
+
+    <h1>Francisco Ochoa</h1>
+
+    <p class="hero-subtitle"
+       data-en="Senior iOS Developer &amp; Entrepreneur"
+       data-es="Desarrollador iOS Senior &amp; Emprendedor">
+        Senior iOS Developer &amp; Entrepreneur
+    </p>
+
+    <div class="hero-meta">
+        <span>📍 Canelones, Uruguay</span>
+        <span>🗣️ <span data-en="ES · EN · PT" data-es="ES · EN · PT">ES · EN · PT</span></span>
+    </div>
+
+    <p class="hero-desc"
+       data-en="Senior iOS Developer with 10+ years of experience building and scaling mobile apps for banking and fintech platforms serving millions of users — including Santander's homebanking and MercadoPago's digital wallet. Skilled in Swift, SwiftUI, Core ML, and security-critical features. Beyond client work, I build my own products as a founder."
+       data-es="Desarrollador iOS Senior con más de 10 años de experiencia construyendo y escalando aplicaciones móviles para plataformas bancarias y fintech que sirven a millones de usuarios — incluyendo el homebanking de Santander y la billetera digital MercadoPago. Especializado en Swift, SwiftUI, Core ML y funcionalidades de seguridad crítica. Más allá del trabajo con clientes, construyo mis propios productos como fundador.">
+        Senior iOS Developer with 10+ years of experience building and scaling mobile apps for banking and fintech platforms serving millions of users — including Santander's homebanking and MercadoPago's digital wallet. Skilled in Swift, SwiftUI, Core ML, and security-critical features. Beyond client work, I build my own products as a founder.
+    </p>
+
+    <div class="cta-row">
+        <a href="mailto:ochoa.francisco@hotmail.com" class="btn-fill"
+           data-en="Get in touch" data-es="Contáctame">Get in touch</a>
+        <a href="https://linkedin.com/in/ochoafrancisco" target="_blank" rel="noopener" class="btn-outline">LinkedIn ↗</a>
+    </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+    <div class="stats-inner">
+        <div>
+            <div class="stat-num">10+</div>
+            <div class="stat-lbl" data-en="Years of iOS experience" data-es="Años de experiencia iOS">Years of iOS experience</div>
+        </div>
+        <div>
+            <div class="stat-num">M+</div>
+            <div class="stat-lbl" data-en="Users reached (Santander · MercadoPago)" data-es="Usuarios alcanzados (Santander · MercadoPago)">Users reached (Santander · MercadoPago)</div>
+        </div>
+        <div>
+            <div class="stat-num">3</div>
+            <div class="stat-lbl" data-en="Own products launched" data-es="Productos propios lanzados">Own products launched</div>
+        </div>
+        <div>
+            <div class="stat-num">3</div>
+            <div class="stat-lbl" data-en="Languages spoken" data-es="Idiomas hablados">Languages spoken</div>
+        </div>
+    </div>
+</div>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+    <p class="section-eyebrow" data-en="What I work with" data-es="Con qué trabajo">What I work with</p>
+    <h2 class="section-title" data-en="Core Skills" data-es="Habilidades">Core Skills</h2>
+    <div class="skills-grid">
+        <div class="skill-card">
+            <p class="skill-card-title" data-en="Languages &amp; Frameworks" data-es="Lenguajes y Frameworks">Languages &amp; Frameworks</p>
+            <div class="tags">
+                <span class="tag">Swift</span>
+                <span class="tag">SwiftUI</span>
+                <span class="tag">UIKit</span>
+                <span class="tag">Objective-C</span>
+                <span class="tag">Combine</span>
+            </div>
+        </div>
+        <div class="skill-card">
+            <p class="skill-card-title" data-en="Architecture &amp; Practices" data-es="Arquitectura y Prácticas">Architecture &amp; Practices</p>
+            <div class="tags">
+                <span class="tag">MVVM</span>
+                <span class="tag">SOLID</span>
+                <span class="tag">TDD</span>
+                <span class="tag">CI/CD</span>
+                <span class="tag">REST APIs</span>
+                <span class="tag">SSO</span>
+            </div>
+        </div>
+        <div class="skill-card">
+            <p class="skill-card-title" data-en="ML &amp; Computer Vision" data-es="ML y Visión Computacional">ML &amp; Computer Vision</p>
+            <div class="tags">
+                <span class="tag">Core ML</span>
+                <span class="tag">Vision Framework</span>
+            </div>
+        </div>
+        <div class="skill-card">
+            <p class="skill-card-title" data-en="Tools &amp; Platforms" data-es="Herramientas y Plataformas">Tools &amp; Platforms</p>
+            <div class="tags">
+                <span class="tag">Xcode</span>
+                <span class="tag">Git</span>
+                <span class="tag">Firebase</span>
+                <span class="tag">Figma</span>
+                <span class="tag">Jira</span>
+                <span class="tag">Postman</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<hr class="divider">
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+    <p class="section-eyebrow" data-en="Where I've worked" data-es="Dónde he trabajado">Where I've worked</p>
+    <h2 class="section-title" data-en="Experience" data-es="Experiencia">Experience</h2>
+
+    <div class="timeline">
+
+        <div class="tl-item">
+            <div class="tl-date">Nov 2024 – <span data-en="Present" data-es="Actualidad">Present</span></div>
+            <div class="tl-company">Handy Golf</div>
+            <div class="tl-role" data-en="iOS Senior Developer — Golf Analysis App" data-es="Desarrollador iOS Senior — App de Análisis de Golf">iOS Senior Developer — Golf Analysis App</div>
+            <ul class="tl-list">
+                <li data-en="Leading UIKit → SwiftUI migration to improve maintainability and delivery speed" data-es="Liderando la migración UIKit → SwiftUI para mejorar la mantenibilidad y velocidad de entrega">Leading UIKit → SwiftUI migration to improve maintainability and delivery speed</li>
+                <li data-en="Building real-time golf swing analysis pipeline using Core ML and Vision Framework (pose detection and ball tracking)" data-es="Construyendo un pipeline de análisis de swing en tiempo real con Core ML y Vision Framework (detección de pose y seguimiento de pelota)">Building real-time golf swing analysis pipeline using Core ML and Vision Framework (pose detection and ball tracking)</li>
+                <li data-en="End-to-end ownership: camera capture pipeline, ML model integration, and CI/CD infrastructure" data-es="Responsabilidad end-to-end: pipeline de captura de cámara, integración de modelos ML e infraestructura CI/CD">End-to-end ownership: camera capture pipeline, ML model integration, and CI/CD infrastructure</li>
+            </ul>
+        </div>
+
+        <div class="tl-item">
+            <div class="tl-date">Mar 2022 – Jul 2024</div>
+            <div class="tl-company">Spark Digital (Intive) · Cencosud / Jumbo</div>
+            <div class="tl-role" data-en="iOS Senior Developer — Retail App" data-es="Desarrollador iOS Senior — App de Retail">iOS Senior Developer — Retail App</div>
+            <ul class="tl-list">
+                <li data-en="Led SwiftUI migration for a high-traffic national retail app" data-es="Lideré la migración a SwiftUI de una app de retail de alto tráfico">Led SwiftUI migration for a high-traffic national retail app</li>
+                <li data-en="Reduced production incidents through enhanced logging and monitoring" data-es="Reduje incidentes en producción a través de mejoras en logging y monitoreo">Reduced production incidents through enhanced logging and monitoring</li>
+                <li data-en="Mentored junior developers and drove UI/UX improvements with non-technical teams" data-es="Mentoré desarrolladores junior e impulsé mejoras de UI/UX con equipos no técnicos">Mentored junior developers and drove UI/UX improvements with non-technical teams</li>
+            </ul>
+        </div>
+
+        <div class="tl-item">
+            <div class="tl-date">Nov 2021 – Mar 2022</div>
+            <div class="tl-company">Santander Tecnología</div>
+            <div class="tl-role" data-en="iOS Senior Developer — Digital Banking" data-es="Desarrollador iOS Senior — Banca Digital">iOS Senior Developer — Digital Banking</div>
+            <ul class="tl-list">
+                <li data-en="Built features for Santander's homebanking app serving millions across Latin America" data-es="Desarrollé funcionalidades para el homebanking de Santander para millones de usuarios en Latinoamérica">Built features for Santander's homebanking app serving millions across Latin America</li>
+                <li data-en="Implemented TOTP (Time-based One-Time Password) authentication via third-party SDK, strengthening transaction security" data-es="Implementé autenticación TOTP (contraseña de un solo uso basada en tiempo) mediante SDK de terceros, reforzando la seguridad en transacciones">Implemented TOTP (Time-based One-Time Password) authentication via third-party SDK, strengthening transaction security</li>
+            </ul>
+        </div>
+
+        <div class="tl-item">
+            <div class="tl-date">Jan 2020 – Oct 2021</div>
+            <div class="tl-company">MercadoLibre · MercadoPago Wallet</div>
+            <div class="tl-role" data-en="iOS Senior Software Analyst" data-es="Analista de Software iOS Senior">iOS Senior Software Analyst</div>
+            <ul class="tl-list">
+                <li data-en="Developed and maintained core libraries for the MercadoPago digital wallet (millions of active users across Latin America)" data-es="Desarrollé y mantuve librerías core de la billetera digital MercadoPago (millones de usuarios activos en Latinoamérica)">Developed and maintained core libraries for the MercadoPago digital wallet (millions of active users across Latin America)</li>
+                <li data-en="Built a post-purchase review module to capture user feedback and inform the product roadmap" data-es="Construí el módulo de reseñas post-compra para capturar feedback de usuarios e informar el roadmap del producto">Built a post-purchase review module to capture user feedback and inform the product roadmap</li>
+            </ul>
+        </div>
+
+        <div class="tl-item">
+            <div class="tl-date">Nov 2019 – Jan 2020</div>
+            <div class="tl-company">Coderio · Banco Patagonia</div>
+            <div class="tl-role" data-en="iOS Developer — Banking Security" data-es="Desarrollador iOS — Seguridad Bancaria">iOS Developer — Banking Security</div>
+            <ul class="tl-list">
+                <li data-en="Implemented TOTP security token authentication via third-party SDK integration" data-es="Implementé autenticación de token de seguridad TOTP mediante integración con SDK de terceros">Implemented TOTP security token authentication via third-party SDK integration</li>
+            </ul>
+        </div>
+
+        <div class="tl-item">
+            <div class="tl-date">Sep 2018 – Nov 2019</div>
+            <div class="tl-company">QubitTV (qubit.tv)</div>
+            <div class="tl-role" data-en="iOS Developer — VOD App" data-es="Desarrollador iOS — App de Video bajo Demanda">iOS Developer — VOD App</div>
+            <ul class="tl-list">
+                <li data-en="Rebuilt a legacy Objective-C VOD app from scratch in Swift, including a custom video player (Beta release)" data-es="Reconstruí desde cero una app de video bajo demanda en Objective-C a Swift, incluyendo un reproductor de video personalizado (versión Beta)">Rebuilt a legacy Objective-C VOD app from scratch in Swift, including a custom video player (Beta release)</li>
+            </ul>
+        </div>
+
+        <div class="tl-item">
+            <div class="tl-date">2013 – 2018</div>
+            <div class="tl-company" data-en="Earlier Roles" data-es="Roles Anteriores">Earlier Roles</div>
+            <div class="tl-role" data-en="iOS Developer · Technical Consultant · Instructor" data-es="Desarrollador iOS · Consultor Técnico · Instructor">iOS Developer · Technical Consultant · Instructor</div>
+            <ul class="tl-list">
+                <li data-en="VOIQ (USA, remote) — Built iOS app from scratch with VoIP (Twilio SDK), animations, and push notifications" data-es="VOIQ (EE.UU., remoto) — Construí app iOS desde cero con VoIP (SDK Twilio), animaciones y notificaciones push">VOIQ (USA, remote) — Built iOS app from scratch with VoIP (Twilio SDK), animations, and push notifications</li>
+                <li data-en="Zemoga · Client: Jet.com — UI improvements and feature delivery for US retail app" data-es="Zemoga · Cliente: Jet.com — Mejoras de UI y entrega de funcionalidades para app de retail de EE.UU.">Zemoga · Client: Jet.com — UI improvements and feature delivery for US retail app</li>
+                <li data-en="Suricata Labs (Apps.co) — Technical advisor for early-stage startups in a Colombian government innovation program" data-es="Suricata Labs (Apps.co) — Asesor técnico para startups en etapa temprana en un programa de innovación del gobierno colombiano">Suricata Labs (Apps.co) — Technical advisor for early-stage startups in a Colombian government innovation program</li>
+                <li data-en="Universidad de Cataluña — Mobile development instructor in a professional diploma program" data-es="Universidad de Cataluña — Instructor de desarrollo móvil en un programa de diploma profesional">Universidad de Cataluña — Mobile development instructor in a professional diploma program</li>
+                <li data-en="Datatraffic — Developed the 'Guru Ofertas' iOS app with geolocation, geofencing, and push notifications" data-es="Datatraffic — Desarrollé la app iOS 'Guru Ofertas' con geolocalización, geofencing y notificaciones push">Datatraffic — Developed the 'Guru Ofertas' iOS app with geolocation, geofencing, and push notifications</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+    <p class="section-eyebrow" data-en="What I've built" data-es="Lo que he construido">What I've built</p>
+    <h2 class="section-title" data-en="My Products" data-es="Mis Productos">My Products</h2>
+    <div class="projects-grid">
+
+        <div class="project-card">
+            <div class="project-emoji">🤖</div>
+            <div class="project-name">Munin.chat</div>
+            <p class="project-desc"
+               data-en="A conversational AI platform built and launched as a solo founder. Combines product vision with full-stack technical execution."
+               data-es="Una plataforma de chat con inteligencia artificial construida y lanzada como fundador independiente. Combina visión de producto con ejecución técnica full-stack.">
+                A conversational AI platform built and launched as a solo founder. Combines product vision with full-stack technical execution.
+            </p>
+            <div class="project-links">
+                <a href="https://munin.chat" target="_blank" rel="noopener" class="project-link">munin.chat ↗</a>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-emoji">🏋️</div>
+            <div class="project-name">SquatBreak</div>
+            <p class="project-desc"
+               data-en="A fitness product designed to help people move more during the workday. Designed and built end-to-end as founder and developer."
+               data-es="Un producto de fitness diseñado para ayudar a las personas a moverse más durante su jornada laboral. Diseñado y construido de inicio a fin como fundador y desarrollador.">
+                A fitness product designed to help people move more during the workday. Designed and built end-to-end as founder and developer.
+            </p>
+            <div class="project-links">
+                <a href="https://squatbreak.com" target="_blank" rel="noopener" class="project-link">squatbreak.com ↗</a>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-emoji">✨</div>
+            <div class="project-name">Motivame</div>
+            <p class="project-desc"
+               data-en="A motivational quotes app built from scratch and published on both the iOS App Store and Google Play. Available in Spanish and English."
+               data-es="Una app de citas motivacionales construida desde cero y publicada en el App Store de iOS y Google Play. Disponible en español e inglés.">
+                A motivational quotes app built from scratch and published on both the iOS App Store and Google Play. Available in Spanish and English.
+            </p>
+            <div class="project-links">
+                <a href="https://apps.apple.com/us/app/motivame/id6803570316" target="_blank" rel="noopener" class="project-link">App Store ↗</a>
+                <a href="https://play.google.com/store/apps/details?id=com.motivame.quotes" target="_blank" rel="noopener" class="project-link">Google Play ↗</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+    <p class="section-eyebrow" data-en="Get in touch" data-es="Ponte en contacto">Get in touch</p>
+    <h2 class="section-title" data-en="Contact" data-es="Contacto">Contact</h2>
+    <div class="contact-grid">
+        <a href="mailto:ochoa.francisco@hotmail.com" class="contact-card">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-type" data-en="Email" data-es="Correo">Email</div>
+            <div class="contact-val">ochoa.francisco@hotmail.com</div>
+        </a>
+        <a href="https://linkedin.com/in/ochoafrancisco" target="_blank" rel="noopener" class="contact-card">
+            <div class="contact-icon">💼</div>
+            <div class="contact-type">LinkedIn</div>
+            <div class="contact-val">ochoafrancisco</div>
+        </a>
+        <div class="contact-card">
+            <div class="contact-icon">📍</div>
+            <div class="contact-type" data-en="Location" data-es="Ubicación">Location</div>
+            <div class="contact-val">Canelones, Uruguay</div>
+        </div>
+        <div class="contact-card">
+            <div class="contact-icon">🌐</div>
+            <div class="contact-type" data-en="Languages" data-es="Idiomas">Languages</div>
+            <div class="contact-val" data-en="Spanish · English · Portuguese" data-es="Español · Inglés · Portugués">Spanish · English · Portuguese</div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <span data-en="© 2026 Francisco Ochoa · Senior iOS Developer &amp; Entrepreneur"
+          data-es="© 2026 Francisco Ochoa · Desarrollador iOS Senior &amp; Emprendedor">
+        © 2026 Francisco Ochoa · Senior iOS Developer &amp; Entrepreneur
+    </span>
+</footer>
+
+<script>
+    let lang = 'en';
+
+    function toggleLang() {
+        lang = lang === 'en' ? 'es' : 'en';
+        document.documentElement.lang = lang;
+        document.querySelector('.lang-btn').textContent = lang === 'en' ? 'ES' : 'EN';
+
+        document.querySelectorAll('[data-en]').forEach(el => {
+            const val = el.getAttribute('data-' + lang);
+            if (val !== null && el.children.length === 0) {
+                el.innerHTML = val;
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
